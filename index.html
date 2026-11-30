@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdurrahman Fawmy</title>
+<meta name="description" content="Abdurrahman Fawmy: entry-level SOC and cloud security analyst in Sri Lanka. Projects, skills and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a junior analyst's professional portfolio, exact and calm
+   IDEA an engineering datasheet for one security analyst: specs, evidence, status
+   PICTURE the attack-to-response route: five projects as stations, each marked live or building
+   COLOUR cobalt #1240e0 strip and accents, white ground, ink #0b0d12, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk headings, Inter text
+   LAYOUT laptop: cobalt hero with name and route full width; phone: stacked, route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4b5163,#a3aac0);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d9def0,#232c4a);--co:#1240e0;--co2:light-dark(#1240e0,#7d98ff);--live:light-dark(#0b7a43,#4fd18f);--build:light-dark(#9a5b00,#f0b553)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sg{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+a{color:var(--co2)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;min-height:56px}
+nav b{font:700 18px "Space Grotesk",sans-serif}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:6px 0}
+nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--co);color:#fff;padding-top:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:10px 0 8px}
+.hero .role{font:600 clamp(18px,2.4vw,24px)/1.3 "Space Grotesk",sans-serif;margin:0;color:#dfe6ff}
+.hero p.lead{max-width:62ch;color:#eef2ff;margin:16px 0 22px;font-size:17px}
+.open{display:inline-flex;gap:8px;align-items:center;background:#fff;color:#0b0d12;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.open i{width:9px;height:9px;border-radius:50%;background:#0b9d55;display:inline-block}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn.solid{background:#fff;color:#1240e0;border-color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}
+.route{list-style:none;padding:0;margin-bottom:0;margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:3px;background:rgba(255,255,255,.45)}
+.st{position:relative;text-align:center;padding:0 8px}
+.dot{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1240e0;position:relative;z-index:1;box-shadow:0 0 0 6px var(--co)}
+.dot svg{width:28px;height:28px}
+.st.building .dot{background:#0e33b8;color:#fff;border:2px dashed rgba(255,255,255,.8)}
+.st .verb{font:700 13px/1 Inter,sans-serif;color:#c9d5ff;text-transform:none}
+.st h3{margin:6px 0 4px;font-size:18px;line-height:1.2}
+.st p{margin:0;font-size:14px;color:#dfe6ff}
+.pill{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.live{background:#d7f5e5;color:#0b5a32}
+.pill.build{background:#ffe9c7;color:#6b3f00}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p{margin:0 0 14px;max-width:66ch}
+.facts{background:var(--zone);border-radius:8px;padding:18px 20px;margin:0}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.feature{grid-column:1/-1;background:var(--zone);border-color:transparent}
+.card h3{margin:0;font-size:21px;line-height:1.2}
+.card p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0}
+.stats b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Space Grotesk",sans-serif;color:var(--co2)}
+.stats span{font-size:13px;color:var(--mute)}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:2px 0}
+.card a.more{font-weight:600;margin-top:auto}
+.pill.live2{background:color-mix(in srgb,var(--live) 18%,transparent);color:var(--live)}
+.pill.build2{background:color-mix(in srgb,var(--build) 18%,transparent);color:var(--build)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk{border-top:3px solid var(--co2);padding-top:12px}
+.sk h3{margin:0 0 8px;font-size:18px}
+.sk p{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list b{font-weight:600}
+.list span{color:var(--mute);font-size:14px}
+.list time,.list em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap;text-align:right}
+.zone{background:var(--zone)}
+footer{background:var(--co);color:#fff}
+footer h2{color:#fff}
+footer p{color:#dfe6ff;max-width:60ch}
+footer small{display:block;margin-top:28px;color:#c9d5ff}
+@media(max-width:900px){.about,.two{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+.route{grid-template-columns:minmax(0,1fr);gap:18px}
+.route::before{left:27px;right:auto;top:28px;bottom:28px;width:3px;height:auto}
+.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;text-align:left;padding:0}
+.dot{grid-row:span 4;margin:0}
+.cards,.skills{grid-template-columns:minmax(0,1fr)}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+nav ul{gap:2px 14px}
+}
+@media(prefers-reduced-motion:no-preference){.st.building .dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px var(--co),0 0 0 11px rgba(255,255,255,.18)}}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><b>Abdurrahman Fawmy</b><ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#learning">Education</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero band"><div class="wrap">
+  <span class="open"><i></i>Open to SOC, security analyst and cloud security roles · Sri Lanka or remote</span>
+  <h1>Abdurrahman Fawmy</h1>
+  <p class="role">Entry-level SOC &amp; cloud security analyst</p>
+  <p class="lead">Final-year BSc (Hons) Cyber Security &amp; Digital Forensics student in Colombo. I build labs where I attack systems, detect the attack, and write up the fix, and I build Python tools that use AI to speed up that work.</p>
+  <div class="btns">
+    <a class="btn solid" href="https://www.linkedin.com/in/abdurfwmy">LinkedIn</a>
+    <a class="btn" href="https://github.com/abdurfwmy">GitHub</a>
+    <a class="btn" href="mailto:abdurfwmy7@gmail.com">abdurfwmy7@gmail.com</a>
+  </div>
+  <ol class="route" id="route" aria-label="Project route from attack to response"></ol>
+</div></header>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <p>I'm finishing my BSc (Hons) in Cyber Security &amp; Digital Forensics (Kingston University, delivered through ESOFT) this December, after an HND in Software Engineering. My focus is security operations: understanding how attacks look in logs and network traffic, and turning that into detections and clear incident reports.</p>
+    <p>My final-year project, AEGIS, is an AI-assisted web vulnerability scanner where neither the AI nor the machine-learning model gets the final say: a fail-closed safety controller does. This month I'm building a home SOC lab, a cloud misconfiguration scanner and an alert triage bot, all published on GitHub.</p>
+    <p>Before moving into security, I spent two years in sales, which taught me to explain technical things clearly and stay calm under pressure.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Colombo, Sri Lanka</dd></div>
+    <div><dt>Looking for</dt><dd>SOC Analyst, Security Analyst, junior cloud security</dd></div>
+    <div><dt>Work style</dt><dd>On-site, hybrid or remote</dd></div>
+    <div><dt>Degree</dt><dd>BSc (Hons) Cyber Security &amp; Digital Forensics, Dec 2026</dd></div>
+    <div><dt>Core tools</dt><dd>Wazuh, Wireshark, Nmap, Kali Linux, Python</dd></div>
+  </dl>
+</div></section>
+
+<section class="band zone" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Each project shows evidence: code, screenshots, results and what I'd do differently. Projects marked "building" are in progress this month, with the date they're due.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">What I've used hands-on in labs and projects.</p>
+  <div class="skills" id="skillgrid"></div>
+</div></section>
+
+<section class="band zone" id="learning"><div class="wrap two">
+  <div><h2>Education</h2><ul class="list" id="edu"></ul></div>
+  <div><h2>Certifications &amp; training</h2><ul class="list" id="certs"></ul></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>I'm looking for my first role in a SOC or security team. If you're hiring, or have advice for someone starting out, I'd be glad to hear from you.</p>
+  <div class="btns">
+    <a class="btn solid" href="https://www.linkedin.com/in/abdurfwmy">Message me on LinkedIn</a>
+    <a class="btn" href="mailto:abdurfwmy7@gmail.com">abdurfwmy7@gmail.com</a>
+    <a class="btn" href="https://github.com/abdurfwmy">github.com/abdurfwmy</a>
+  </div>
+  <small id="updated"></small>
+</div></footer>
+
+<script>
+{
+const UPDATED="30 November 2026";
+const ICON={
+attack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>',
+detect:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 22 22M7.5 10.5h6"/></svg>',
+verify:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+harden:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.6-1.5A4.8 4.8 0 0 0 7 18z"/><rect x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1.5a1.5 1.5 0 0 1 3 0V12"/></svg>',
+respond:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'};
+const PROJECTS=[
+{key:"attack",verb:"Attack",name:"Security assessment lab",short:"Nmap, Metasploit, DVWA",status:"live",url:"https://github.com/abdurfwmy/network-web-security-assessment-lab",
+ desc:"An isolated VMware lab: Kali Linux against Metasploitable 2 and DVWA. Each finding has evidence, remediation and notes on how a SOC analyst would detect it.",
+ points:["Enumerated 9 exposed services with Nmap","vsftpd 2.3.4 backdoor led to a root shell on the target","SQL injection returned every user record; reflected XSS ran injected JavaScript"],
+ tags:["Kali Linux","Nmap","Metasploit","DVWA","SQLi","XSS"]},
+{key:"detect",verb:"Detect",name:"Home SOC lab",short:"Wazuh, Sysmon, AD",status:"building",due:"5 Dec 2026",
+ desc:"A Wazuh SIEM watching a Windows Active Directory domain with Sysmon. I run attacks from Kali, detect each one, map it to MITRE ATT&CK and write incident reports.",
+ points:["5 attacks: scan, brute force, malicious PowerShell, new admin user, scheduled-task persistence","Custom Wazuh rules with MITRE ATT&CK mapping","3 incident reports: summary, timeline, evidence, impact, fix"],
+ tags:["Wazuh","Sysmon","Active Directory","MITRE ATT&CK"]},
+{key:"verify",verb:"Verify",name:"AEGIS AI web scanner",short:"Gemini + custom ML",status:"live",feature:true,url:"https://github.com/abdurfwmy/AEGIS-AI-Web-Vulnerability-Scanner",
+ desc:"My final-year project. Google Gemini suggests which tests to run, a machine-learning model I trained scores the same candidates independently, a decision engine combines them, and a fail-closed safety controller has the last word. Every finding is confirmed from the server's real response before it reaches the report.",
+ stats:[["0.85","F1, best of 4 models"],["70","automated tests"],["3","vulnerability classes"]],
+ points:["Detects and verifies SQL injection, reflected XSS and server-side template injection","Validated against DVWA; HTML, JSON and PDF reports","Built with Python, Gemini API, scikit-learn, pandas, BeautifulSoup, Streamlit, SQLite, pytest"],
+ tags:["Python","Gemini API","scikit-learn","Web security"]},
+{key:"harden",verb:"Harden",name:"Cloud misconfiguration scanner",short:"Terraform, CIS",status:"building",due:"8 Dec 2026",
+ desc:"A Python tool that checks Terraform and simulated AWS resources (LocalStack) for common misconfigurations, maps each to the CIS Benchmark, and uses AI to explain the fix.",
+ points:["Checks for open SSH, public S3 buckets, unencrypted storage, wildcard IAM and missing logging","Results compared against Checkov"],
+ tags:["Python","Terraform","AWS","LocalStack","CIS"]},
+{key:"respond",verb:"Respond",name:"Alert triage bot",short:"Threat intel + LLM",status:"building",due:"10 Dec 2026",
+ desc:"Pulls new alerts from the SOC lab's Wazuh API, enriches IPs and file hashes with AbuseIPDB and VirusTotal, and drafts a ticket for an analyst to approve.",
+ points:["Human approval before any ticket is closed","Prompt designed to say \"unknown\" instead of guessing"],
+ tags:["Python","Wazuh API","Threat intel","LLM"]}];
+const SKILLS=[
+["Security operations","SIEM (Wazuh), log analysis, alert triage, incident reports, MITRE ATT&CK"],
+["Networking","TCP/IP, DNS, DHCP, NAT, routing, ports, packet analysis with Wireshark"],
+["Offensive testing","Nmap enumeration, Metasploit, OWASP Top 10, SQL injection, XSS"],
+["Cloud & identity","Azure and AWS fundamentals, Microsoft Entra ID, Microsoft 365, IAM concepts"],
+["Programming","Python (Requests, BeautifulSoup, scikit-learn, pandas, pytest), SQL basics, Git"],
+["Forensics & tools","Autopsy disk image analysis, Kali Linux, VMware Workstation, evidence handling"]];
+const EDU=[
+["BSc (Hons) Cyber Security & Digital Forensics","Kingston University, delivered through ESOFT, Sri Lanka","Dec 2026"],
+["Higher National Diploma in Software Engineering","CCL Academy, Sri Lanka","2025"],
+["GCE Advanced Level, Technology stream","ICT: credit pass","Sri Lanka"]];
+const CERTS=[
+["Fortinet Certified Fundamentals in Cybersecurity","Fortinet Training Institute","In progress"],
+["Microsoft Learn: security, compliance and identity","Cybersecurity concepts, Entra ID identity and authentication, Microsoft 365 security","2026"],
+["OPSWAT Academy","2 course certificates","2026"],
+["Digital forensics exercise","Forensic disk image analysis with Autopsy","2026"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const pill=(p,alt)=>p.status==="live"?'<span class="pill '+(alt?"live2":"live")+'">Live on GitHub</span>':'<span class="pill '+(alt?"build2":"build")+'">Building · due '+esc(p.due)+'</span>';
+document.getElementById("route").innerHTML=PROJECTS.map(p=>'<li class="st '+(p.status==="live"?"":"building")+'"><div class="dot" aria-hidden="true">'+ICON[p.key]+'</div><span class="verb">'+esc(p.verb)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.short)+'</p><div>'+pill(p)+'</div></li>').join("");
+const order=[...PROJECTS].sort((a,b)=>(b.feature?1:0)-(a.feature?1:0)||(a.status==="live"?0:1)-(b.status==="live"?0:1));
+document.getElementById("cards").innerHTML=order.map(p=>'<article class="card'+(p.feature?" feature":"")+'"><div class="meta">'+pill(p,true)+'<span class="tag">'+esc(p.verb)+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.stats?'<div class="stats">'+p.stats.map(s=>'<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+'</div>':"")+'<ul>'+p.points.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><div class="meta">'+p.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>'+(p.url?'<a class="more" href="'+esc(p.url)+'">View code and evidence on GitHub →</a>':'<span class="tag" style="align-self:flex-start">Code goes public when it is finished</span>')+'</article>').join("");
+document.getElementById("skillgrid").innerHTML=SKILLS.map(s=>'<div class="sk"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>').join("");
+const li=r=>'<li><div><b>'+esc(r[0])+'</b><br><span>'+esc(r[1])+'</span></div><em>'+esc(r[2])+'</em></li>';
+document.getElementById("edu").innerHTML=EDU.map(li).join("");
+document.getElementById("certs").innerHTML=CERTS.map(li).join("");
+document.getElementById("updated").textContent="Last updated "+UPDATED+" · Projects marked building are updated as they're published.";
+}
+</script>
+</body>
+</html>
