@@ -91,6 +91,7 @@ h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin:0 0 10px}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .list b{font-weight:600}
 .list span{color:var(--mute);font-size:14px}
+.list .vf{font-size:13px;font-weight:600;white-space:nowrap}
 .list time,.list em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap;text-align:right}
 .zone{background:var(--zone)}
 footer{background:var(--co);color:#fff}
@@ -213,10 +214,11 @@ const EDU=[
 ["Higher National Diploma in Software Engineering","CCL Academy, Sri Lanka","2025"],
 ["GCE Advanced Level, Technology stream","ICT: credit pass","Sri Lanka"]];
 const CERTS=[
-["Fortinet NSE 1: Cybersecurity and Cloud Fundamentals","Fortinet Training Institute","Dec 2026"],
-["Fortinet NSE 2: Introduction to Next Generation Firewall","Fortinet Training Institute","In progress"],
+["Fortinet NSE 1 Certified in Cybersecurity","Fortinet · Threat landscape, cryptography, secure networking, cloud security fundamentals","Dec 2026","https://www.credly.com/badges/86ee2c3a-3476-4dd9-bfe5-050e79579306/public_url"],
+["AI Fluency: Framework & Foundations","Anthropic · Working with AI effectively, safely and ethically (4D framework)","Nov 2026","https://verify.skilljar.com/c/3ra378es5bu9"],
+["OPSWAT Academy: Introduction to CIP","OPSWAT · Critical infrastructure protection","Sep 2026"],
 ["Microsoft Learn: security, compliance and identity","Cybersecurity concepts, Entra ID identity and authentication, Microsoft 365 security","2026"],
-["OPSWAT Academy: Introduction to CIP","Critical infrastructure protection","Sep 2026"],
+["Fortinet NSE 2: Introduction to Next Generation Firewall","Fortinet","In progress"],
 ["Digital forensics exercise","Forensic disk image analysis with Autopsy","2026"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const pill=(p,alt)=>p.status==="live"?'<span class="pill '+(alt?"live2":"live")+'">Live on GitHub</span>':'<span class="pill '+(alt?"build2":"build")+'">Building · due '+esc(p.due)+'</span>';
@@ -224,7 +226,7 @@ document.getElementById("route").innerHTML=PROJECTS.map(p=>'<li class="st '+(p.s
 const order=[...PROJECTS].sort((a,b)=>(b.feature?1:0)-(a.feature?1:0)||(a.status==="live"?0:1)-(b.status==="live"?0:1));
 document.getElementById("cards").innerHTML=order.map(p=>'<article class="card'+(p.feature?" feature":"")+'"><div class="meta">'+pill(p,true)+'<span class="tag">'+esc(p.verb)+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.stats?'<div class="stats">'+p.stats.map(s=>'<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join("")+'</div>':"")+'<ul>'+p.points.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><div class="meta">'+p.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>'+(p.url?'<a class="more" href="'+esc(p.url)+'">View code and evidence on GitHub →</a>':'<span class="tag" style="align-self:flex-start">Code goes public when it is finished</span>')+'</article>').join("");
 document.getElementById("skillgrid").innerHTML=SKILLS.map(s=>'<div class="sk"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>').join("");
-const li=r=>'<li><div><b>'+esc(r[0])+'</b><br><span>'+esc(r[1])+'</span></div><em>'+esc(r[2])+'</em></li>';
+const li=r=>'<li><div><b>'+esc(r[0])+'</b><br><span>'+esc(r[1])+'</span>'+(r[3]?' <a class="vf" href="'+esc(r[3])+'" target="_blank" rel="noopener">Verify ↗</a>':'')+'</div><em>'+esc(r[2])+'</em></li>';
 document.getElementById("edu").innerHTML=EDU.map(li).join("");
 document.getElementById("certs").innerHTML=CERTS.map(li).join("");
 document.getElementById("updated").textContent="Last updated "+UPDATED+" · Projects marked building are updated as they're published.";
