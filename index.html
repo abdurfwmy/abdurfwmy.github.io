@@ -173,7 +173,7 @@ nav ul{gap:2px 14px}
 
 <script>
 {
-const UPDATED="1 December 2026";
+const UPDATED="2 December 2026";
 const ICON={
 attack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>',
 detect:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 22 22M7.5 10.5h6"/></svg>',
@@ -185,9 +185,9 @@ const PROJECTS=[
  desc:"An isolated VMware lab: Kali Linux against Metasploitable 2 and DVWA. Each finding has evidence, remediation and notes on how a SOC analyst would detect it.",
  points:["Enumerated 9 exposed services with Nmap","vsftpd 2.3.4 backdoor led to a root shell on the target","SQL injection returned every user record; reflected XSS ran injected JavaScript"],
  tags:["Kali Linux","Nmap","Metasploit","DVWA","SQLi","XSS"]},
-{key:"detect",verb:"Detect",name:"Home SOC lab",short:"Wazuh, Sysmon, AD",status:"building",due:"5 Dec 2026",url:"https://github.com/abdurfwmy/home-soc-lab",
+{key:"detect",verb:"Detect",name:"Home SOC lab",short:"Wazuh, Sysmon, AD",status:"live",url:"https://github.com/abdurfwmy/home-soc-lab",
  desc:"A Wazuh SIEM watching a Windows Active Directory domain with Sysmon. I run attacks from Kali, detect each one, map it to MITRE ATT&CK and write incident reports.",
- points:["Attacks: brute force, password spraying, Kerberoasting, encoded PowerShell, new admin account, scheduled-task persistence","6 custom Wazuh detection rules mapped to MITRE ATT&CK; build fully scripted in PowerShell and Bash","3 incident reports: summary, timeline, evidence, impact, fix"],
+ points:["Detected password spraying, brute force and Kerberoasting end-to-end, confirmed in the Wazuh alert log (32 logon-failure alerts plus 3 custom-rule hits)","6 custom Wazuh detection rules mapped to MITRE ATT&CK; build fully scripted in PowerShell and Bash","Incident reports with timeline, evidence, impact and fix (IR-001 spraying, IR-002 Kerberoasting)"],
  tags:["Wazuh","Sysmon","Active Directory","Kerberos","MITRE ATT&CK"]},
 {key:"verify",verb:"Verify",name:"AEGIS AI web scanner",short:"Gemini + custom ML",status:"live",feature:true,url:"https://github.com/abdurfwmy/AEGIS-AI-Web-Vulnerability-Scanner",
  desc:"My final-year project. Google Gemini suggests which tests to run, a machine-learning model I trained scores the same candidates independently, a decision engine combines them, and a fail-closed safety controller has the last word. Every finding is confirmed from the server's real response before it reaches the report.",
