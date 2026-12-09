@@ -185,7 +185,7 @@ const PROJECTS=[
  tags:["Python","Email security","Threat intel","MITRE ATT&CK"]},
 {key:"respond",verb:"Triage",name:"SOC Alert Triage Bot",short:"Enrich · score · decide",status:"live",url:"https://github.com/abdurfwmy/soc-alert-triage-bot",
  desc:"AI-assisted Tier-1 triage of SIEM alerts: it ingests Wazuh alerts, enriches them with GeoIP, threat intel, asset and account context and MITRE ATT&CK, scores the risk, correlates bursts and decides escalate / investigate / monitor / close with a written reason, then adds an analyst brief for each alert. A guarded language model can write the brief but never decides, closures need analyst approval, and the engine is measured against 36 analyst-labelled alerts.",
- stats:[["29","automated tests"],["36→22","alerts to analyst"],["95%","recall, 0 unsafe closes"]],
+ stats:[["33","automated tests"],["36→22","alerts to analyst"],["95%","recall, 0 unsafe closes"]],
  points:["Guardrailed AI briefs: the model never sets the verdict, input is sanitised, output is validated, with an offline fallback","Human approval gate for auto-closes, and a measured evaluation (precision, recall, confusion matrix) against analyst labels","Transparent risk scoring; alert bursts collapse into one incident; no dependencies"],
  tags:["Python","SIEM","Detection engineering","LLM guardrails","Evaluation"]},
 {key:"forge",verb:"Engineer",name:"DetectForge",short:"Detection-as-code · Sigma-style",status:"live",url:"https://github.com/abdurfwmy/detection-as-code-pipeline",
