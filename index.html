@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abdurfwmy.github.io/">
 <meta property="og:title" content="Abdurrahman Fawmy | SOC & Security Analyst">
-<meta property="og:description" content="Blue-team portfolio: a home SOC lab, a SOC alert triage bot, a phishing email analyzer and AEGIS, an AI web vulnerability scanner.">
+<meta property="og:description" content="Blue-team portfolio: a home SOC lab, a SOC alert triage bot, a phishing email analyzer, a detection-as-code pipeline and AEGIS, an AI web vulnerability scanner.">
 <meta property="og:image" content="https://abdurfwmy.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,7 +137,7 @@ nav ul{gap:2px 14px}
 
 <section class="band zone" id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="sub">Four blue-team projects, each live on GitHub with code, tests and evidence — detection, investigation, triage automation, and an AI scanner.</p>
+  <p class="sub">Five blue-team projects, each live on GitHub with code, tests and evidence — detection, investigation, triage automation, detection engineering, and an AI scanner.</p>
   <div class="cards" id="cards"></div>
 </div></section>
 
@@ -170,6 +170,7 @@ const ICON={
 attack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>',
 detect:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 22 22M7.5 10.5h6"/></svg>',
 verify:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+forge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg>',
 respond:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'};
 const PROJECTS=[
 {key:"detect",verb:"Detect",name:"Home SOC Lab",short:"Wazuh · AD · MITRE ATT&CK",status:"live",url:"https://github.com/abdurfwmy/home-soc-lab",
@@ -187,6 +188,11 @@ const PROJECTS=[
  stats:[["29","automated tests"],["36→22","alerts to analyst"],["95%","recall, 0 unsafe closes"]],
  points:["Guardrailed AI briefs: the model never sets the verdict, input is sanitised, output is validated, with an offline fallback","Human approval gate for auto-closes, and a measured evaluation (precision, recall, confusion matrix) against analyst labels","Transparent risk scoring; alert bursts collapse into one incident; no dependencies"],
  tags:["Python","SIEM","Detection engineering","LLM guardrails","Evaluation"]},
+{key:"forge",verb:"Engineer",name:"DetectForge",short:"Detection-as-code · Sigma-style",status:"live",url:"https://github.com/abdurfwmy/detection-as-code-pipeline",
+ desc:"Detection rules written as YAML, mapped to MITRE ATT&CK, where every rule carries its own test cases. A Python engine and CLI validate the rules, run those tests, replay sample logs and report ATT&CK coverage, and a GitHub Actions workflow re-checks everything on each commit so a rule cannot silently break.",
+ stats:[["10","detection rules"],["25","automated tests"],["0","false alerts on benign sample"]],
+ points:["Sigma-style logic: field modifiers, AND/OR selections and a hand-written condition parser (and, or, not, 1 of / all of)","Rules without an ATT&CK tag or without both a positive and a negative test are rejected","Sample attack replay trips all 10 rules; the normal-activity file trips none. A practical Sigma subset, tested on synthetic events"],
+ tags:["Python","Detection engineering","MITRE ATT&CK","CI/CD"]},
 {key:"attack",verb:"Scan",name:"AEGIS AI Web Scanner",short:"Gemini + custom ML",status:"live",feature:true,url:"https://github.com/abdurfwmy/AEGIS-AI-Web-Vulnerability-Scanner",
  desc:"My final-year project. Google Gemini suggests which tests to run, a machine-learning model I trained scores the same candidates independently, a decision engine combines them, and a fail-closed safety controller has the last word. Every finding is confirmed from the server's real response before it reaches the report.",
  stats:[["0.85","F1, best of 4 models"],["70","automated tests"],["3","vulnerability classes"]],
